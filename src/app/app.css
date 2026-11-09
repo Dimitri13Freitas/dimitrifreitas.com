@@ -7,6 +7,7 @@
 
   --color-gray-main: #4a5565;
   --color-gray-light: #a4a9b1;
+  --color-gray-850: #a4a9b1;
 
   --color-white-main: #fff;
   --color-white-light: #f6f6f6;
@@ -27,11 +28,9 @@
   @keyframes fade-in {
     0% {
       opacity: 0;
-      /* transform: scale(0.95); */
     }
     100% {
       opacity: 1;
-      /* transform: scale(1); */
     }
   }
 
@@ -61,6 +60,85 @@
       background-color: var(--color-white-main);
       rotate: 0;
     }
+  }
+}
+
+:root {
+  /* ==========================================================================
+     Configurações do Background Pontilhado e Efeito de Iluminação
+     ========================================================================== */
+  /* Cor das bolinhas originais quando não iluminadas */
+  --color-gray-850: #dedede;
+
+  /* Espaçamento entre os pontos do padrão */
+  --dot-spacing: calc(var(--spacing, 0.25rem) * 2);
+
+  /* Cor das bolinhas iluminadas pelo cursor (vermelho) */
+  --glow-color: rgba(0, 140, 255, 0.2);
+
+  /* Raio/tamanho do gradiente radial do cursor */
+  --glow-radius: 150px;
+
+  /* Intensidade máxima do efeito (0 a 1) */
+  --glow-intensity: 1;
+
+  /* Coordenadas e visibilidade inicial */
+  --mouse-x: -9999px;
+  --mouse-y: -9999px;
+  --glow-opacity: 0;
+}
+
+/* Camada 1: Padrão pontilhado original (cinza) */
+.dotted-bg-base {
+  background-image: radial-gradient(
+    circle,
+    var(--color-gray-850) 1.8px,
+    transparent 1.8px
+  );
+  background-size: var(--dot-spacing) var(--dot-spacing);
+  background-position: 0 0;
+  background-repeat: repeat;
+}
+
+/* Camada 2: Padrão pontilhado vermelho mascarado pelo gradiente radial do cursor */
+.dotted-bg-glow {
+  background-image: radial-gradient(
+    circle,
+    var(--glow-color) 1.8px,
+    transparent 1.8px
+  );
+  background-size: var(--dot-spacing) var(--dot-spacing);
+  background-position: 0 0;
+  background-repeat: repeat;
+  opacity: calc(var(--glow-opacity, 0) * var(--glow-intensity, 1));
+  transition: opacity 0.3s ease;
+  will-change:
+    mask-image,
+    -webkit-mask-image;
+  pointer-events: none;
+
+  -webkit-mask-image: radial-gradient(
+    circle var(--glow-radius) at var(--mouse-x, -9999px) var(--mouse-y, -9999px),
+    black 0%,
+    rgba(0, 0, 0, 0.6) 35%,
+    rgba(0, 0, 0, 0.15) 70%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--glow-radius) at var(--mouse-x, -9999px) var(--mouse-y, -9999px),
+    black 0%,
+    rgba(0, 0, 0, 0.6) 35%,
+    rgba(0, 0, 0, 0.15) 70%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Em dispositivos touch (sem mouse), desativa a camada para não deixar ponto estático */
+@media (hover: none) {
+  .dotted-bg-glow {
+    display: none;
   }
 }
 
