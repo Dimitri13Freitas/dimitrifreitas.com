@@ -22,11 +22,12 @@ export const Header = () => {
       </div>
       <Nav />
       <div className="mt-auto mb-2">
-        <ul className="flex justify-between text-gray-main/60 ">
+        <ul className="flex justify-between text-gray-main">
           <li>
             <a
-              href=""
-              className="flex items-center gap-1 underline hover:no-underline hover:text-gray-main"
+              target="_blank"
+              href="https://www.linkedin.com/in/dimitri13/"
+              className="flex items-center gap-1 underline hover:no-underline opacity-70 hover:opacity-100"
             >
               <LinkedinIcon />
               linkedin
@@ -34,8 +35,9 @@ export const Header = () => {
           </li>
           <li>
             <a
-              href=""
-              className="flex items-center gap-1 underline hover:no-underline hover:text-gray-main"
+              target="_blank"
+              href="https://github.com/Dimitri13Freitas"
+              className="flex items-center gap-1 underline hover:no-underline opacity-70 hover:opacity-100"
             >
               <GithubIcon />
               github
@@ -43,16 +45,14 @@ export const Header = () => {
           </li>
           <li>
             <a
-              href=""
-              className="flex items-center gap-1 underline hover:no-underline hover:text-gray-main"
+              target="_blank"
+              href="mailto:freitasdimitri7@gmail.com"
+              className="flex items-center gap-1 underline hover:no-underline opacity-70 hover:opacity-100"
             >
               <EnvelopeIcon />
               email
             </a>
           </li>
-          {/* <li>
-            <a href="">instagram</a>
-          </li> */}
         </ul>
       </div>
     </div>

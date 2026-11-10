@@ -74,10 +74,10 @@
   --dot-spacing: calc(var(--spacing, 0.25rem) * 2);
 
   /* Cor das bolinhas iluminadas pelo cursor (vermelho) */
-  --glow-color: rgba(0, 140, 255, 0.2);
+  --glow-color: rgb(0, 140, 255, 0.2);
 
   /* Raio/tamanho do gradiente radial do cursor */
-  --glow-radius: 150px;
+  --glow-radius: 80px;
 
   /* Intensidade máxima do efeito (0 a 1) */
   --glow-intensity: 1;
